@@ -11,30 +11,15 @@ Install Orb for Android or Linux, or add Orb Desktop to a Linux host.
 
 Orb Desktop is the companion service for the Linux host you manage from Orb. Open the server’s SSH connection screen in the Orb app and choose **Install Orb Desktop**. The host needs Python 3 and a running systemd user manager. Release binaries are available for Linux x86_64 and ARM64. [Orb Desktop install guide](https://github.com/builtbyorb/orb-desktop#install-and-update) · [Orb Desktop releases](https://github.com/builtbyorb/orb-desktop/releases/latest)
 
-## Add the orb-lib channel to pacman
+## Install on Arch Linux
 
-The signed feed is pending. These steps will work once the repository URL, public signing key, and key fingerprint are published here.
+The installer is available. The signed package feed is still pending, so the script currently exits before making system changes.
 
-1. Download the public signing key and compare its full fingerprint to the published fingerprint. Replace `ORB_LIB_KEY_FILE` and `ORB_LIB_KEY_FINGERPRINT` in these commands with the published values. Trust the key only if the fingerprints match.
+```sh
+curl -fLO https://raw.githubusercontent.com/builtbyorb/orb-lib/main/install.sh
+bash install.sh
+```
 
-   ```sh
-   gpg --show-keys --fingerprint ORB_LIB_KEY_FILE
-   sudo pacman-key --add ORB_LIB_KEY_FILE
-   sudo pacman-key --lsign-key ORB_LIB_KEY_FINGERPRINT
-   ```
-
-2. Add this section to `/etc/pacman.conf`, using the published directory URL that serves `orb-lib.db`.
-
-   ```ini
-   [orb-lib]
-   SigLevel = Required
-   Server = <published orb-lib package URL>
-   ```
-
-3. Install the Orb client. Future runs of `sudo pacman -Syu` will update it alongside your other Arch packages.
-
-   ```sh
-   sudo pacman -Syu orb-app
-   ```
+Once the feed is online, the script verifies the Orb signing key, adds the `[orb-lib]` channel, and asks pacman to install `orb-app` as part of a full system upgrade. After setup, update Orb with your usual `sudo pacman -Syu`.
 
 The earlier standalone CLI remains available in the [orb-pacman v0.1.0 release](https://github.com/builtbyorb/orb-lib/releases/tag/v0.1.0).
