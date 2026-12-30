@@ -1,0 +1,23 @@
+pkgname=orb-app
+pkgver=0.1.41
+pkgrel=1
+pkgdesc='Orb client for projects, chats, and remote desktops'
+arch=('x86_64')
+url='https://github.com/builtbyorb/orb-app'
+license=('MIT')
+depends=('glibc' 'libgcc' 'libglvnd' 'libxkbcommon' 'tailscale')
+optdepends=('zenity: attachment picker')
+options=('!strip' '!debug')
+source=("https://github.com/builtbyorb/orb-lib/releases/download/arch/Orb-linux-x86_64-${pkgver}.tar.gz"
+        'orb.png::https://raw.githubusercontent.com/builtbyorb/orb-app/7c6c751e132f8aaaa7a4b5e0db883a5fe3fcea57/android/res/mipmap-xxxhdpi/ic_launcher.png'
+        'orb.desktop')
+sha256sums=('e0e41013d6f1e3fef8d011b04c50470ac93d4465660ea8475dbc375a334f9ad6'
+            'd9347e51ec7b09841e853c39f688f61fe4b9b2b30b84075fb1e362459489f4ed'
+            'c58e556241ad3418828be3798f53568ad9e495f541b8c2217e989bab3739b059')
+
+package() {
+    install -Dm755 "$srcdir/orb" "$pkgdir/usr/bin/orb"
+    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/orb.desktop" "$pkgdir/usr/share/applications/orb.desktop"
+    install -Dm644 "$srcdir/orb.png" "$pkgdir/usr/share/icons/hicolor/192x192/apps/orb.png"
+}

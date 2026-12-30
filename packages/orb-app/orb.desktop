@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Orb
+Comment=Projects, Codex chats, and remote desktops
+Exec=orb
+Icon=orb
+Terminal=false
+Categories=Development;
