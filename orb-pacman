@@ -1,0 +1,22 @@
+#!/usr/bin/bash
+
+case "$#:${1-}" in
+    0:|1:--help|1:-h|1:help)
+        cat <<'HELP'
+Usage: orb-pacman update
+
+Update installed packages through pacman, including orb-pacman when a
+newer version is available from a configured repository.
+HELP
+        ;;
+    1:update)
+        if (( EUID == 0 )); then
+            exec pacman -Syu
+        fi
+        exec sudo -- pacman -Syu
+        ;;
+    *)
+        printf 'Usage: orb-pacman update\n' >&2
+        exit 2
+        ;;
+esac
