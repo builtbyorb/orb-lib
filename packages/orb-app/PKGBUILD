@@ -1,5 +1,5 @@
 pkgname=orb-app
-pkgver=0.1.43
+pkgver=0.1.44
 pkgrel=1
 pkgdesc='Orb client for projects, chats, and remote desktops'
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=('!strip' '!debug')
 source=("Orb-linux-x86_64-${pkgver}.tar.gz::https://github.com/builtbyorb/orb-app/releases/download/v${pkgver}/Orb-linux-x86_64.tar.gz"
         'orb.png::https://raw.githubusercontent.com/builtbyorb/orb-app/7c6c751e132f8aaaa7a4b5e0db883a5fe3fcea57/android/res/mipmap-xxxhdpi/ic_launcher.png'
         'orb.desktop')
-sha256sums=('8fb2dffe9197199f67c838cbdff19f199774c23c66d4caf2addb496e15251b82'
+sha256sums=('4b7d3cd66222e84e408f13653731835d82daf6982db33ed2a919a9b84704f9ab'
             'd9347e51ec7b09841e853c39f688f61fe4b9b2b30b84075fb1e362459489f4ed'
             'c58e556241ad3418828be3798f53568ad9e495f541b8c2217e989bab3739b059')
 
