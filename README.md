@@ -5,7 +5,7 @@ Install Orb for Android or Linux, or add Orb Desktop to a Linux host.
 ## Orb app
 
 - **Android ARM64.** Download and open `Orb-android-arm64.apk` on your device. Existing installs can update from the Orb sidebar. [Orb app releases](https://github.com/builtbyorb/orb-app/releases/latest)
-- **Arch Linux x86_64.** The prebuilt Linux download is pending publication. When a release includes `Orb-linux-x86_64.tar.gz`, extract it and run `./orb`. [Orb app releases](https://github.com/builtbyorb/orb-app/releases)
+- **Arch Linux x86_64.** Use the installer below to install Orb through pacman. A standalone Linux archive is also available. [Arch Linux downloads](https://github.com/builtbyorb/orb-lib/releases/tag/arch)
 
 ## Orb Desktop
 
@@ -13,13 +13,13 @@ Orb Desktop is the companion service for the Linux host you manage from Orb. Ope
 
 ## Install on Arch Linux
 
-The installer is available. The signed package feed is still pending, so the script currently exits before making system changes.
+Run these commands on Arch Linux x86_64.
 
 ```sh
 curl -fLO https://raw.githubusercontent.com/builtbyorb/orb-lib/main/install.sh
 bash install.sh
 ```
 
-Once the feed is online, the script verifies the Orb signing key, adds the `[orb-lib]` channel, and asks pacman to install `orb-app` as part of a full system upgrade. After setup, update Orb with your usual `sudo pacman -Syu`.
+The script verifies the Orb signing key and adds the `[orb-lib]` channel. Approve the package list when pacman prompts you. After setup, your usual `sudo pacman -Syu` also updates Orb.
 
 The earlier standalone CLI remains available in the [orb-pacman v0.1.0 release](https://github.com/builtbyorb/orb-lib/releases/tag/v0.1.0).
