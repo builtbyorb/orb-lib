@@ -1,17 +1,17 @@
 pkgname=orb-app
-pkgver=0.1.46
+pkgver=0.1.47
 pkgrel=1
 pkgdesc='Orb client for projects, chats, and remote desktops'
 arch=('x86_64')
 url='https://github.com/builtbyorb/orb-app'
 license=('MIT')
-depends=('glibc' 'libgcc' 'libglvnd' 'libxkbcommon' 'xdg-utils')
+depends=('glibc' 'libgcc' 'libglvnd' 'libxkbcommon' 'xdg-utils' 'python-gobject' 'gtk3' 'webkit2gtk-4.1' 'gst-plugins-good' 'gst-libav' 'poppler' 'xdg-user-dirs')
 optdepends=('zenity: attachment picker')
 options=('!strip' '!debug')
 source=("Orb-linux-x86_64-${pkgver}.tar.gz::https://github.com/builtbyorb/orb-app/releases/download/v${pkgver}/Orb-linux-x86_64.tar.gz"
         'orb.png::https://raw.githubusercontent.com/builtbyorb/orb-app/7c6c751e132f8aaaa7a4b5e0db883a5fe3fcea57/android/res/mipmap-xxxhdpi/ic_launcher.png'
         'orb.desktop')
-sha256sums=('93c11d0b8e9950ae5ea00e2811dca8e60020ea8c30fb01d7bc45891a3b5a9b3e'
+sha256sums=('88e0ed7ce624e38160d6ff8ea265147abf2b6b517bc8c33c6e17ca9e312ecb6f'
             'd9347e51ec7b09841e853c39f688f61fe4b9b2b30b84075fb1e362459489f4ed'
             'c58e556241ad3418828be3798f53568ad9e495f541b8c2217e989bab3739b059')
 
